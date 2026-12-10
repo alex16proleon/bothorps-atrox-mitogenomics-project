@@ -1,0 +1,7 @@
+Sample_SRR	Scaffolds	Assembly_Len_bp	Valid_Bases_bp	N_Bases	N_Pct	GC_Pct	Ref_Len_bp	Completeness_vs_Ref_Pct	Assembly_File
+Ba_24h	1	17468	17435	33	0.19	44.20	17526	99.48	results/02_mitgard/Ba_24h/Ba_24h_mitogenome.fa
+Ba_PM	1	17475	17329	146	0.84	44.63	17526	98.88	results/02_mitgard/Ba_PM/Ba_PM_mitogenome.fa
+SRR13153638	1	17483	17049	434	2.48	43.93	17526	97.28	results/02_mitgard/SRR13153638/SRR13153638_mitogenome.fa
+SRR1953003	1	17472	17326	146	0.84	43.91	17526	98.86	results/02_mitgard/SRR1953003/SRR1953003_mitogenome.fa
+SRR19582219	1	17471	17207	264	1.51	43.92	17526	98.18	results/02_mitgard/SRR19582219/SRR19582219_mitogenome.fa
+SRR26825355	1	17471	17153	318	1.82	44.10	17526	97.87	results/02_mitgard/SRR26825355/SRR26825355_mitogenome.fa

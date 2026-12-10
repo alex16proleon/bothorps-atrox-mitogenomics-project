@@ -1,0 +1,15 @@
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+*.bam
+*.bam.bai
+*.sam
+*.bt2
+*.vcf.gz
+*.vcf.gz.csi
+data/raw/
+results/01_trimmed/*.fastq.gz
+results/02_mitgard/
+results/02_polished/SRR*/

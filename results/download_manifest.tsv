@@ -1,0 +1,5 @@
+Query_Accession	Resolved_SRR	R1_File	R2_File	Status
+SRX22522029	SRR26825355	data/raw/SRR26825355_1.fastq.gz	data/raw/SRR26825355_2.fastq.gz	OK
+SRR19582219	SRR19582219	data/raw/SRR19582219_1.fastq.gz	data/raw/SRR19582219_2.fastq.gz	OK
+SRR13153638	SRR13153638	data/raw/SRR13153638_1.fastq.gz	data/raw/SRR13153638_2.fastq.gz	OK
+SRR1953003	SRR1953003	data/raw/SRR1953003_1.fastq.gz	data/raw/SRR1953003_2.fastq.gz	OK

@@ -1,0 +1,7 @@
+Sample_SRR	Experiment	BioSample	Location	Selection	Platform	Raw_Pairs	Raw_Bases_Gb	Clean_Pairs	Clean_Bases_Gb	Clean_Q30_Pct	Assembly_Len_bp	Valid_Bases_bp	N_Pct	Mito_GC_Pct	Completeness_vs_Ref_Pct
+Ba_24h	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	17468	17435	0.19	44.20	99.48
+Ba_PM	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	17475	17329	0.84	44.63	98.88
+SRR13153638	SRX9593821	SAMN16930329	Missing (Instituto Butantan)	RANDOM (TruSeq Stranded)	Illumina HiSeq 1500	14864143	4.459	14055425	3.981	94.42	17483	17049	2.48	43.93	97.28
+SRR1953003	SRX974376	SAMN03453198	Brazil: Belterra, Para (Tapajos National Forest)	PolyA	Illumina HiSeq 1500	15053200	4.516	14257862	4.001	94.73	17472	17326	0.84	43.91	98.86
+SRR19582219	SRX15633999	SAMN28768753	Peru: Madre de Dios (Estacion Biologica Los Amigos)	PolyA / other	Illumina HiSeq 4000	22392182	6.762	21992988	6.463	94.88	17471	17207	1.51	43.92	98.18
+SRR26825355	SRX22522029	SAMN38250444	Brazil: Acre, Sena Madureira (RESEX Cazumba-Iracema)	TruSeq Stranded mRNA	Illumina HiSeq 1500	8900556	2.688	8809145	2.464	98.75	17471	17153	1.82	44.10	97.87
