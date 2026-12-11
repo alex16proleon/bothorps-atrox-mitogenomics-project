@@ -25,3 +25,4 @@ results/02_mitgard_batrox_ref/**/consensus.mfa.fasta
 results/02_mitgard_batrox_ref/**/*.log
 results/03_annotation/03_batrox_ref/*_oriented.fa
 results/03_annotation/03_batrox_ref/figures/*.tif
+results/03_annotation/04_batrox_ref_curated/figures/*.tif
