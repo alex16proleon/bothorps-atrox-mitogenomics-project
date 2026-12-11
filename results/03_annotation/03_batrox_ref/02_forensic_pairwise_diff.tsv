@@ -1,0 +1,8 @@
+comparison	ref_bp	qry_bp	ref_span	snps	ins_bp	del_bp	ident_pct
+Ref_vs_Ba1_new	17297	17292	64..17133	425	0	5	97.510
+Ref_vs_Ba2_new	17297	17292	67..17271	433	0	5	97.483
+Ba1_new_vs_Ba2_new	17292	17292	67..17212	400	2	2	97.667
+Ref_vs_Ba1_prev_raw	17297	16986	66..16169	416	5	88	97.403
+Ref_vs_Ba2_prev_raw	17297	17129	70..17271	420	9	112	97.542
+Ref_vs_BaPM_polished	17297	16986	66..16169	416	5	88	97.403
+Ref_vs_Ba24h_polished	17297	17129	70..17271	420	9	112	97.542

@@ -13,3 +13,4 @@ data/raw/
 results/01_trimmed/*.fastq.gz
 results/02_mitgard/
 results/02_polished/SRR*/
+results/03_annotation/03_batrox_ref/*_oriented.fa
