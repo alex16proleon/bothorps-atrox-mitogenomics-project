@@ -14,3 +14,14 @@ results/01_trimmed/*.fastq.gz
 results/02_mitgard/
 results/02_polished/SRR*/
 results/03_annotation/03_batrox_ref/*_oriented.fa
+
+# MITGARD heavy intermediate assemblies, BAMs, and logs
+results/02_mitgard_batrox_ref/input_links/
+results/02_mitgard_batrox_ref/**/*_spades_*/
+results/02_mitgard_batrox_ref/**/*_trinity*/
+results/02_mitgard_batrox_ref/**/mapped/
+results/02_mitgard_batrox_ref/**/*_contigs.fasta
+results/02_mitgard_batrox_ref/**/consensus.mfa.fasta
+results/02_mitgard_batrox_ref/**/*.log
+results/03_annotation/03_batrox_ref/*_oriented.fa
+results/03_annotation/03_batrox_ref/figures/*.tif
