@@ -433,7 +433,7 @@ def main() -> None:
             oi = OffsetImage(snake_arr, zoom=min(142.0 / w_px, 95.0 / h_px), interpolation="lanczos")
             ax.add_artist(AnnotationBbox(oi, (0.0, 14.5), frameon=False, zorder=9))
 
-        sub_lbl = f"genoma mitocondrial ({args.sample_label})" if lang == "ES" else f"mitochondrial genome ({args.sample_label})"
+        sub_lbl = "Genoma mitocondrial" if lang == "ES" else "Mitochondrial genome"
         len_lbl = f"{genome_len:,} pb" if lang == "ES" else f"{genome_len:,} bp"
         ax.text(np.pi, 9.0, "Bothrops atrox", ha="center", va="center", fontsize=12.2, fontweight="bold", fontstyle="italic", color="#111111", zorder=10)
         ax.text(np.pi, 16.5, sub_lbl, ha="center", va="center", fontsize=9.1, color="#222222", zorder=10)
