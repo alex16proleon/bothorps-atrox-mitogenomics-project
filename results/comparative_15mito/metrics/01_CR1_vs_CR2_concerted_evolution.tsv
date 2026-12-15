@@ -1,0 +1,11 @@
+Taxon	CR1_bp	CR2_bp	Delta_CR1_CR2	Core_pid_pct	Global_pid_pct	Aligned_bp	Indel_bp	MaxExactBlock_bp	CR1_flanks	CR2_flanks
+B_atrox_SRR31297167	1063	1094	-31	98.58	95.26	1060	37	962	tRNA-Thr..tRNA-Phe	tRNA-Pro..tRNA-Leu
+Bothrops_jararaca	1053	1025	28	99.51	96.87	1025	28	978	tRNA-Thr..tRNA-Phe	tRNA-Pro..tRNA-Leu
+Bothrops_insularis	1053	1025	28	99.51	96.87	1025	28	978	tRNA-Thr..tRNA-Phe	tRNA-Pro..tRNA-Leu
+Bothrops_diporus	1445	1057	388	98.96	72.39	1057	388	715	trnT..trnF	trnP..trnL
+Bothrops_pubescens	1413	1083	330	97.97	75.09	1083	330	963	trnP..trnF	trnP..trnL
+Bothrops_pictus	1104	1089	15	100.00	98.64	1089	15	1089	tRNA-Thr..tRNA-Phe	tRNA-Pro..tRNA-Leu
+Crotalus_adamanteus	1065	1026	39	99.71	95.87	1025	41	997	trnT-UGU..trnF-GAA	trnP-UGG..trnL-UAA
+Crotalus_horridus	1040	1025	15	98.24	96.83	1025	15	380	trnT-UGU..trnF-GAA	trnP-UGG..trnL-UAA
+Lachesis_muta	1035	1014	21	99.80	97.78	1014	21	1010	tRNA-Thr..tRNA-Phe	tRNA-Pro..tRNA-Leu
+Boa_constrictor	1878	1754	124	99.60	93.02	1754	124	1003	tRNA-Pro..tRNA-Phe	tRNA-Ile..tRNA-Leu

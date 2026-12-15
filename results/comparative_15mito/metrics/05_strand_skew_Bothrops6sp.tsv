@@ -1,0 +1,13 @@
+Species	Partition	Len_bp	AT_pct	GC_pct	AT_skew	GC_skew
+B_atrox_SRR31297167	12_PCGs_Hstrand	10752	54.75	45.25	0.1218	-0.4388
+B_atrox_SRR31297167	ND6_Lstrand	519	57.23	42.77	-0.5421	0.6667
+Bothrops_jararaca	12_PCGs_Hstrand	10758	55.15	44.85	0.1300	-0.4570
+Bothrops_jararaca	ND6_Lstrand	519	56.84	43.16	-0.5322	0.6607
+Bothrops_insularis	12_PCGs_Hstrand	10758	55.07	44.93	0.1313	-0.4564
+Bothrops_insularis	ND6_Lstrand	519	56.65	43.35	-0.5442	0.6444
+Bothrops_diporus	12_PCGs_Hstrand	10752	54.49	45.51	0.1132	-0.4384
+Bothrops_diporus	ND6_Lstrand	519	55.11	44.89	-0.5315	0.5880
+Bothrops_pubescens	12_PCGs_Hstrand	10773	54.49	45.51	0.1148	-0.4412
+Bothrops_pubescens	ND6_Lstrand	519	55.68	44.32	-0.5156	0.5913
+Bothrops_pictus	12_PCGs_Hstrand	10758	54.27	45.73	0.1257	-0.4187
+Bothrops_pictus	ND6_Lstrand	519	55.49	44.51	-0.5069	0.6190

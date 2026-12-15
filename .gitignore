@@ -27,3 +27,11 @@ results/03_annotation/03_batrox_ref/*_oriented.fa
 results/03_annotation/03_batrox_ref/figures/*.tif
 results/03_annotation/04_batrox_ref_curated/figures/*.tif
 __pycache__/
+# Sequencing reads, alignments, and heavy print TIFFs
+*.tif
+*.tiff
+*.tmp
+.*.tmp
+*.pyc
+.Rhistory
+**/.Rhistory
