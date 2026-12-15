@@ -22,7 +22,7 @@ save_pub <- function(draw_fn, stem, w, h) {
     svg(file.path(fig_dir, paste0(stem, ".svg")), width = w, height = h)
     draw_fn(); dev.off()
   }, error = function(e) NULL)
-  cat("[OK] Exportado:", file.path(fig_dir, paste0(stem, ".{pdf,png,tif,svg}\n")))
+  cat("[OK] Exported:", file.path(fig_dir, paste0(stem, ".{pdf,png,tif,svg}\n")))
 }
 
 theme_pub <- function(base_size = 9.5) {
@@ -41,7 +41,7 @@ theme_pub <- function(base_size = 9.5) {
 }
 
 # =============================================================================
-# FIGURA 1: FILOGENOMICA ML (15 MITOGENOMAS) + ARQUITECTURA CR1/CR2 (10 WGS)
+# FIGURA 1: FILOGENIA ML (15 MITOGENOMAS) + ARQUITECTURA CR1/CR2 (10 WGS)
 # =============================================================================
 edges <- read.delim(file.path(met_dir, "07_tree_edges.tsv"), stringsAsFactors = FALSE)
 nodes <- read.delim(file.path(met_dir, "07_tree_nodes.tsv"), stringsAsFactors = FALSE)
@@ -100,11 +100,12 @@ tips_df <- nodes %>%
   filter(is_tip == 1) %>%
   left_join(tip_meta, by = "label")
 
+# Solo marcar en rojo soportes realmente débiles (UFBoot < 85); 95.8/94 es robusto
 int_df <- nodes %>%
   filter(is_tip == 0, label != "", label != "root") %>%
   mutate(
     ufboot = as.numeric(sub(".*/", "", label)),
-    strong = ufboot >= 95
+    strong = ufboot >= 85
   )
 
 clade_cols <- c(
@@ -116,35 +117,44 @@ clade_cols <- c(
   "Boidae outgroup"      = "#78909C"
 )
 
-# Panel 1A: Filogenia ML particionada
+# Panel 1A: misma base theme_pub() y rango Y que Panel 1B para alinear filas con ggplotGrob()
 p1a <- ggplot() +
-  # Bandas de fondo por clado
-  annotate("rect", xmin = -0.01, xmax = 0.62, ymin = 9.55, ymax = 15.45, fill = "#1B6B93", alpha = 0.06) +
-  annotate("rect", xmin = -0.01, xmax = 0.62, ymin = 7.55, ymax = 9.45,  fill = "#2E8B57", alpha = 0.07) +
-  annotate("rect", xmin = -0.01, xmax = 0.62, ymin = 5.55, ymax = 7.45,  fill = "#C85A17", alpha = 0.07) +
-  annotate("rect", xmin = -0.01, xmax = 0.62, ymin = 4.55, ymax = 5.45,  fill = "#7E57C2", alpha = 0.07) +
+  annotate("rect", xmin = -0.01, xmax = 0.63, ymin = 9.55, ymax = 15.45, fill = "#1B6B93", alpha = 0.06) +
+  annotate("rect", xmin = -0.01, xmax = 0.63, ymin = 7.55, ymax = 9.45,  fill = "#2E8B57", alpha = 0.07) +
+  annotate("rect", xmin = -0.01, xmax = 0.63, ymin = 5.55, ymax = 7.45,  fill = "#C85A17", alpha = 0.07) +
+  annotate("rect", xmin = -0.01, xmax = 0.63, ymin = 4.55, ymax = 5.45,  fill = "#7E57C2", alpha = 0.07) +
   geom_segment(data = edges, aes(x = x, xend = xend, y = y, yend = yend, linetype = factor(truncated)),
                linewidth = 0.55, colour = "grey20", show.legend = FALSE) +
   scale_linetype_manual(values = c("0" = "solid", "1" = "dashed")) +
-  # Marca de quiebre en la rama basal de Boa constrictor (1.11 subst/sitio)
-  annotate("text", x = 0.16, y = 1.0, label = "//", fontface = "bold", size = 3.6, colour = "grey20") +
+  annotate("text", x = 0.16, y = 1.0, label = "//", fontface = "bold", size = 3.5, colour = "grey20") +
   annotate("text", x = 0.16, y = 1.38, label = "1.11 subst/site", size = 2.4, colour = "grey35", fontface = "italic") +
   geom_point(data = tips_df, aes(x = x, y = y, colour = clade, shape = source), size = 2.3) +
   scale_colour_manual(values = clade_cols, name = "Lineage") +
   scale_shape_manual(values = c("WGS" = 16, "RNA-seq" = 1), name = "Assembly") +
-  geom_text(data = tips_df, aes(x = x + 0.010, y = y, label = display,
-                                fontface = ifelse(label %in% c("B_atrox_SRR31297167", "B_atrox_Ba_24h", "B_atrox_Ba_PM"), "bold.italic", "italic")),
-            hjust = 0, size = 2.75, colour = "grey10") +
-  geom_text(data = int_df, aes(x = x - 0.005, y = y + 0.30, label = label),
-            hjust = 1, size = 2.25, colour = ifelse(int_df$strong, "grey15", "#B71C1C"), fontface = "bold") +
-  # Barra de escala real para Crotalinae (0.05 subst/sitio)
-  annotate("segment", x = 0.02, xend = 0.07, y = 0.35, yend = 0.35, linewidth = 0.65, colour = "grey15") +
-  annotate("text", x = 0.045, y = 0.05, label = "0.05 subst/site", size = 2.5, colour = "grey15") +
-  coord_cartesian(xlim = c(0, 0.61), ylim = c(0, 15.7), clip = "off") +
-  labs(title = "A. Partitioned ML mitogenomic phylogeny (13 PCGs + 2 rRNAs, 13,825 bp)") +
-  theme_void(base_size = 9.5) +
+  geom_text(data = tips_df, aes(
+    x = x + 0.010, y = y, label = display,
+    fontface = ifelse(label %in% c("B_atrox_SRR31297167", "B_atrox_Ba_24h", "B_atrox_Ba_PM"), "bold.italic", "italic")
+  ), hjust = 0, size = 2.75, colour = "grey10") +
+  # Halo blanco translúcido en soportes para evitar choques con ramas verticales cortas
+  geom_label(
+    data = int_df,
+    aes(x = x - 0.005, y = y + 0.30, label = label),
+    hjust = 1, size = 2.1, fontface = "bold",
+    colour = ifelse(int_df$strong, "grey15", "#B71C1C"),
+    fill = alpha("white", 0.78), label.size = 0, label.padding = unit(0.06, "lines")
+  ) +
+  annotate("segment", x = 0.02, xend = 0.07, y = 0.38, yend = 0.38, linewidth = 0.65, colour = "grey15") +
+  annotate("text", x = 0.045, y = 0.08, label = "0.05 subst/site", size = 2.5, colour = "grey15") +
+  scale_y_continuous(limits = c(0, 15.7), expand = c(0, 0)) +
+  coord_cartesian(xlim = c(0, 0.62), ylim = c(0, 15.7), clip = "off") +
+  labs(title = "A. Partitioned ML mitogenomic phylogeny (13 PCGs + 2 rRNAs, 13,825 bp)", x = " ") +
+  theme_pub(9.5) +
   theme(
-    plot.title = element_text(face = "bold", size = 10, hjust = 0, margin = margin(b = 6)),
+    axis.line = element_blank(),
+    axis.ticks = element_blank(),
+    axis.text = element_blank(),
+    axis.title.y = element_blank(),
+    axis.title.x = element_text(colour = "white"),
     legend.position = "bottom",
     legend.box = "vertical",
     legend.text = element_text(size = 7.5),
@@ -153,7 +163,6 @@ p1a <- ggplot() +
   ) +
   guides(colour = guide_legend(nrow = 2, byrow = TRUE), shape = guide_legend(nrow = 1))
 
-# Panel 1B: Arquitectura CR1 vs CR2 alineada con las 15 filas del arbol
 cr_aligned <- tips_df %>%
   select(label, y, source, struct_note) %>%
   left_join(cr_df, by = c("label" = "Taxon"))
@@ -187,6 +196,7 @@ p1b <- ggplot() +
             hjust = 0, size = 2.35, fontface = "italic", colour = "grey55") +
   scale_x_continuous(limits = c(0, 3450), breaks = c(0, 500, 1000, 1500, 2000),
                      labels = comma, expand = c(0.01, 0)) +
+  scale_y_continuous(limits = c(0, 15.7), expand = c(0, 0)) +
   coord_cartesian(ylim = c(0, 15.7), clip = "off") +
   labs(
     title = "B. Control region lengths (WGS), core CR1-CR2 identity & tRNA rearrangements",
@@ -203,22 +213,33 @@ p1b <- ggplot() +
     plot.margin = margin(8, 12, 8, 2)
   )
 
+# Igualar las alturas internas de los grobs para garantizar alineación exacta de las 15 filas
 draw_fig1 <- function() {
+  g1 <- ggplotGrob(p1a)
+  g2 <- ggplotGrob(p1b)
+  max_h <- unit.pmax(g1$heights, g2$heights)
+  g1$heights <- max_h
+  g2$heights <- max_h
   grid.newpage()
   pushViewport(viewport(layout = grid.layout(1, 2, widths = unit(c(1.18, 1.0), "null"))))
-  print(p1a, vp = viewport(layout.pos.row = 1, layout.pos.col = 1))
-  print(p1b, vp = viewport(layout.pos.row = 1, layout.pos.col = 2))
+  pushViewport(viewport(layout.pos.row = 1, layout.pos.col = 1)); grid.draw(g1); popViewport()
+  pushViewport(viewport(layout.pos.row = 1, layout.pos.col = 2)); grid.draw(g2); popViewport()
 }
-save_pub(draw_fig1, "Fig1_Phylogeny_and_CR_Architecture", w = 13.0, h = 6.8)
+save_pub(draw_fig1, "Fig1_Phylogeny_and_CR_Architecture", w = 13.2, h = 7.0)
 
 # =============================================================================
-# FIGURA 2: DIVERSIDAD NUCLEOTIDICA (pi) EN VENTANA DESLIZANTE Y POR GEN
+# FIGURA 2: DIVERSIDAD NUCLEOTÍDICA (pi) EN VENTANA DESLIZANTE Y POR GEN
 # =============================================================================
 win_df <- read.delim(file.path(met_dir, "03_sliding_window_pi_w200_s25.tsv"), stringsAsFactors = FALSE)
 bnd_df <- read.delim(file.path(met_dir, "03_supermatrix_gene_boundaries.tsv"), stringsAsFactors = FALSE)
 gen_df <- read.delim(file.path(met_dir, "02_per_gene_pi_and_dNdS.tsv"), stringsAsFactors = FALSE)
 
-bnd_df <- bnd_df %>% mutate(shade = rep(c("a", "b"), length.out = n()))
+# Escalonar levemente ND4L y ATP8 para evitar roce con genes vecinos cortos
+bnd_df <- bnd_df %>%
+  mutate(
+    shade = rep(c("a", "b"), length.out = n()),
+    lbl_y = ifelse(Gene %in% c("ND4L", "ATP8"), 0.214, 0.231)
+  )
 
 win_long <- win_df %>%
   pivot_longer(cols = c(pi_Bothrops6sp, pi_Batrox6), names_to = "Dataset", values_to = "Pi") %>%
@@ -235,17 +256,17 @@ p2a <- ggplot() +
   geom_line(data = win_long, aes(x = Midpoint, y = Pi, colour = Dataset), linewidth = 0.65) +
   scale_colour_manual(values = c("Bothrops interspecific (6 species, WGS)" = "#C85A17",
                                  "B. atrox intraspecific (n = 6)" = "#1B6B93"), name = NULL) +
-  geom_text(data = bnd_df, aes(x = Midpoint, y = 0.228, label = Gene),
-            size = 2.4, fontface = "bold", colour = "grey25", angle = 0) +
+  geom_text(data = bnd_df, aes(x = Midpoint, y = lbl_y, label = Gene),
+            size = 2.35, fontface = "bold", colour = "grey25") +
   scale_x_continuous(labels = comma, expand = c(0.01, 0)) +
-  scale_y_continuous(limits = c(0, 0.242), breaks = seq(0, 0.20, by = 0.05)) +
+  scale_y_continuous(limits = c(0, 0.245), breaks = seq(0, 0.20, by = 0.05)) +
   labs(
     title = "A. Sliding-window nucleotide diversity across 13 PCGs + 2 rRNAs (window = 200 bp, step = 25 bp)",
     x = "Alignment position (bp)",
     y = expression(bold("Nucleotide diversity (" * pi * ")"))
   ) +
   theme_pub(9.5) +
-  theme(legend.position = c(0.84, 0.80), legend.background = element_rect(fill = "white", colour = "grey80", linewidth = 0.3))
+  theme(legend.position = c(0.84, 0.78), legend.background = element_rect(fill = "white", colour = "grey80", linewidth = 0.3))
 
 gen_ord <- gen_df %>% arrange(desc(pi_Bothrops6sp)) %>% pull(Gene)
 gen_long <- gen_df %>%
@@ -263,7 +284,7 @@ gen_long <- gen_df %>%
 p2b <- ggplot(gen_long, aes(x = Gene, y = Pi, fill = Dataset)) +
   geom_col(position = position_dodge(width = 0.78), width = 0.72) +
   geom_text(aes(label = lbl), position = position_dodge(width = 0.78),
-            vjust = -0.35, size = 2.05, colour = "grey20", angle = 0) +
+            vjust = -0.35, size = 2.05, colour = "grey20") +
   scale_fill_manual(values = c("Bothrops interspecific (6 spp.)" = "#C85A17",
                                "B. atrox intraspecific (n = 6)" = "#1B6B93"), name = NULL) +
   scale_y_continuous(limits = c(0, 0.195), expand = c(0, 0)) +
@@ -284,7 +305,7 @@ draw_fig2 <- function() {
 save_pub(draw_fig2, "Fig2_Nucleotide_Diversity_Pi", w = 11.5, h = 7.2)
 
 # =============================================================================
-# FIGURA 3: SELECCION ML (PAML M0), SESGO DE HEBRA (SKEW) Y USO DE CODONES (RSCU)
+# FIGURA 3: SELECCIÓN ML (PAML M0), SESGO DE HEBRA (SKEW) Y USO DE CODONES (RSCU)
 # =============================================================================
 sel_df  <- read.delim(file.path(met_dir, "06_codeml_M0_M7M8_Bothrops6sp.tsv"), stringsAsFactors = FALSE)
 skew_df <- read.delim(file.path(met_dir, "05_strand_skew_Bothrops6sp.tsv"), stringsAsFactors = FALSE)
@@ -314,12 +335,16 @@ comp_cols <- c(
 p3a <- ggplot(sel_df, aes(x = Gene)) +
   geom_col(aes(y = w_M0, fill = Complex), width = 0.68, alpha = 0.9) +
   geom_point(aes(y = w_NG86, shape = "Pairwise NG86 (JC69)"), size = 2.2, colour = "grey15", fill = "white", stroke = 0.7) +
-  geom_text(aes(y = pmax(w_M0, w_NG86) + 0.015, label = sprintf("%.3f", w_M0)), size = 2.35, colour = "grey15") +
+  geom_text(aes(y = pmax(w_M0, w_NG86) + 0.020, label = sprintf("%.3f", w_M0)), size = 2.35, colour = "grey15") +
   scale_fill_manual(values = comp_cols, name = "OXPHOS complex") +
   scale_shape_manual(values = c("Pairwise NG86 (JC69)" = 21), name = NULL) +
-  scale_y_continuous(limits = c(0, 0.43), expand = c(0, 0)) +
-  annotate("text", x = 4.2, y = 0.38, label = "All 13 PCGs under strong purifying selection (omega << 1)\nBars = PAML M0 (ML, F3x4); circles = pairwise NG86",
-           size = 2.55, hjust = 0, colour = "grey25", fontface = "italic") +
+  scale_y_continuous(limits = c(0, 0.44), expand = c(0, 0)) +
+  annotate("text", x = 3.8, y = 0.40,
+           label = expression(italic("All 13 PCGs under strong purifying selection (" * omega * " << 1)")),
+           size = 2.6, hjust = 0, colour = "grey25") +
+  annotate("text", x = 3.8, y = 0.365,
+           label = "Bars = PAML M0 (ML, F3x4); circles = pairwise NG86",
+           size = 2.5, hjust = 0, colour = "grey30", fontface = "italic") +
   labs(
     title = "A. Purifying selection across 13 PCGs in Bothrops (6 spp.)",
     x = NULL,
@@ -328,24 +353,22 @@ p3a <- ggplot(sel_df, aes(x = Gene)) +
   theme_pub(9.0) +
   theme(
     axis.text.x = element_text(angle = 35, hjust = 1),
-    legend.position = c(0.25, 0.56),
+    legend.position = c(0.24, 0.57),
     legend.text = element_text(size = 7.5),
     legend.title = element_text(size = 7.8, face = "bold")
   )
 
 skew_df <- skew_df %>%
-  mutate(
-    SpShort = gsub("_SRR31297167", "", Species) %>% gsub("Bothrops_", "B. ", .) %>% gsub("B_", "B. ", .),
-    PartLbl = ifelse(Partition == "12_PCGs_Hstrand", "12 PCGs (H-strand)", "ND6 (L-strand)")
-  )
+  mutate(PartLbl = ifelse(Partition == "12_PCGs_Hstrand", "12 PCGs (H-strand)", "ND6 (L-strand)"))
 
+# Etiqueta azul elevada a y = -0.18 para quedar completamente libre de los puntos (y ~ -0.44)
 p3b <- ggplot(skew_df, aes(x = AT_skew, y = GC_skew, colour = PartLbl, shape = PartLbl)) +
   geom_hline(yintercept = 0, linetype = "dashed", colour = "grey65", linewidth = 0.4) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey65", linewidth = 0.4) +
   geom_point(size = 3.0, alpha = 0.9) +
-  annotate("text", x = 0.12, y = -0.32, label = "12 PCGs (H-strand)\nAT-skew: +0.11 to +0.13\nGC-skew: -0.42 to -0.46",
+  annotate("text", x = 0.08, y = -0.18, label = "12 PCGs (H-strand)\nAT-skew: +0.11 to +0.13\nGC-skew: -0.42 to -0.46",
            size = 2.55, colour = "#1B6B93", fontface = "bold") +
-  annotate("text", x = -0.45, y = 0.46, label = "ND6 (L-strand)\nAT-skew: -0.51 to -0.54\nGC-skew: +0.59 to +0.67",
+  annotate("text", x = -0.42, y = 0.38, label = "ND6 (L-strand)\nAT-skew: -0.51 to -0.54\nGC-skew: +0.59 to +0.67",
            size = 2.55, colour = "#C85A17", fontface = "bold") +
   scale_colour_manual(values = c("12 PCGs (H-strand)" = "#1B6B93", "ND6 (L-strand)" = "#C85A17"), name = NULL) +
   scale_shape_manual(values = c("12 PCGs (H-strand)" = 16, "ND6 (L-strand)" = 17), name = NULL) +
@@ -358,7 +381,7 @@ p3b <- ggplot(skew_df, aes(x = AT_skew, y = GC_skew, colour = PartLbl, shape = P
   theme_pub(9.0) +
   theme(legend.position = "none")
 
-# Panel 3C: RSCU apilado por aminoacido en B. atrox WGS (SRR31297167)
+# Panel 3C: corrección exacta con position_stack(vjust = 0.5) sobre TODAS las filas sin filtrar
 aa3 <- c(A="Ala", C="Cys", D="Asp", E="Glu", F="Phe", G="Gly", H="His", I="Ile", K="Lys",
          L="Leu", M="Met", N="Asn", P="Pro", Q="Gln", R="Arg", S="Ser", T="Thr", V="Val", W="Trp", Y="Tyr")
 
@@ -369,17 +392,20 @@ rscu_ba <- rscu_df %>%
   arrange(AA3, Codon) %>%
   mutate(
     slot = factor(row_number()),
-    cum_top = cumsum(RSCU),
-    y_mid = cum_top - RSCU / 2
+    codon_lbl = ifelse(RSCU >= 0.36, Codon, "")
   ) %>%
   ungroup()
 
-slot_cols <- c("1" = "#1B6B93", "2" = "#64B5F6", "3" = "#D95F02", "4" = "#FDB863", "5" = "#2E8B57", "6" = "#A1D99B")
+# Paleta legible con alto contraste para texto oscuro en todos los bloques
+slot_cols <- c("1" = "#74ADD1", "2" = "#ABD9E9", "3" = "#FDAE61", "4" = "#FEE090", "5" = "#66C2A5", "6" = "#CCECE6")
 
-p3c <- ggplot(rscu_ba, aes(x = AA3, y = RSCU, fill = slot)) +
+p3c <- ggplot(rscu_ba, aes(x = AA3, y = RSCU, fill = slot, group = slot)) +
   geom_col(width = 0.72, colour = "white", linewidth = 0.25) +
-  geom_text(data = rscu_ba %>% filter(RSCU >= 0.35),
-            aes(y = y_mid, label = Codon), size = 2.05, colour = "grey10", fontface = "bold") +
+  geom_text(
+    aes(label = codon_lbl),
+    position = position_stack(vjust = 0.5),
+    size = 2.05, colour = "grey10", fontface = "bold"
+  ) +
   scale_fill_manual(values = slot_cols, guide = "none") +
   scale_y_continuous(expand = c(0, 0), limits = c(0, 6.4), breaks = 0:6) +
   labs(
