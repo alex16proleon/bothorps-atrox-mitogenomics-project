@@ -71,3 +71,9 @@ results/task2_wgs/01_*/
 results/task2_wgs/02_*/
 results/task2_wgs/03_*/
 results/task2_wgs/04_*/
+
+# Legacy Task 2 bundles and intermediate WGS outputs
+results/task2_wgs/DELIVERABLE_TASK2/
+results/task2_wgs/Tarea2_genomica.tar.gz
+results/task2_wgs/06_figures/
+results/task2_wgs/07_mitgard_b_atrox_ref/
