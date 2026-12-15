@@ -35,3 +35,39 @@ __pycache__/
 *.pyc
 .Rhistory
 **/.Rhistory
+
+# Delivery archives and temporary root FASTA/GB duplicates
+delivery/
+*.zip
+*.rar
+/Ba1_mitogenome.fa
+/Ba2_mitogenome.fa
+/SRR31297167_mito_complete.*
+
+# Obsolete 16-mito run (before SRR19582219 exclusion) and raw intermediate folders
+results/comparative_16mito/
+results/02_mitogenomes_input/
+results/02_polished/
+results/task2_report/
+results/project_readme.md
+
+# IQ-TREE intermediate checkpoints/logs (keep .treefile and .iqtree summary only)
+results/comparative_15mito/iqtree/*.bionj
+results/comparative_15mito/iqtree/*.ckp.gz
+results/comparative_15mito/iqtree/*.contree
+results/comparative_15mito/iqtree/*.log
+results/comparative_15mito/iqtree/*.mldist
+results/comparative_15mito/iqtree/*.model.gz
+results/comparative_15mito/iqtree/*.splits.nex
+results/comparative_15mito/iqtree/*.best_scheme*
+results/comparative_15mito/iqtree/*.best_model.nex
+
+# Raw downloaded references, legacy scripts, and regenerable intermediate dirs
+data/
+scripts/
+results/comparative_15mito/alignments/
+results/comparative_15mito/codeml_bothrops6sp/
+results/task2_wgs/01_*/
+results/task2_wgs/02_*/
+results/task2_wgs/03_*/
+results/task2_wgs/04_*/

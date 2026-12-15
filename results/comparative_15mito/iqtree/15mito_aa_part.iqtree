@@ -1,0 +1,211 @@
+IQ-TREE 3.1.4 built Sep 29 2026
+
+Partition file name: results/comparative_15mito/15mito_13PCGs_aa.partitions.nex
+Input file name: results/comparative_15mito/15mito_13PCGs_aa.fa
+Type of analysis: ModelFinder + tree reconstruction + ultrafast bootstrap (1000 replicates)
+Random seed number: 484560
+
+REFERENCES
+----------
+
+To cite IQ-TREE 3 please use:
+
+Thomas K.F. Wong, Nhan Ly-Trong, Huaiyan Ren, Piyumal Demotte, Hector Banos,
+Andrew J. Roger, Edward Susko, Chris Bielow, Nicola De Maio, Nick Goldman,
+Matthew W. Hahn, Mario dos Reis, Le Sy Vinh, Gavin Huttley, Robert Lanfear, Bui Quang Minh (2026)
+IQ-TREE 3: Phylogenomic Inference Software using Complex Evolutionary Models.
+Molecular Biology and Evolution, msag117.
+https://doi.org/10.1093/molbev/msag117
+
+Since you used ModelFinder please also cite: 
+
+Subha Kalyaanamoorthy, Bui Quang Minh, Thomas KF Wong, Arndt von Haeseler,
+and Lars S Jermiin (2017) ModelFinder: Fast model selection for
+accurate phylogenetic estimates. Nature Methods, 14:587–589.
+https://doi.org/10.1038/nmeth.4285
+
+Since you used ultrafast bootstrap (UFBoot) please also cite: 
+
+Diep Thi Hoang, Olga Chernomor, Arndt von Haeseler, Bui Quang Minh,
+and Le Sy Vinh (2018) UFBoot2: Improving the ultrafast bootstrap
+approximation. Mol. Biol. Evol., 35:518–522.
+https://doi.org/10.1093/molbev/msx281
+
+Since you used partition models please also cite:
+
+Olga Chernomor, Arndt von Haeseler, and Bui Quang Minh (2016)
+Terrace aware data structure for phylogenomic inference from
+supermatrices. Syst. Biol., 65:997-1008.
+https://doi.org/10.1093/sysbio/syw037
+
+SEQUENCE ALIGNMENT
+------------------
+
+NOTE: Alignment sequence type is auto-detected. If in doubt, specify it via -st option.
+Input data: 15 taxa with 4 partitions and 3781 total sites (0% missing data)
+
+  ID	Type	Seq	Site	Unique	Infor	Invar	Const	Name
+   1	AA	15	2263	500	255	1679	1679	ND1_aa+COX1_aa+COX2_aa+COX3_aa+ND4L_aa+ND4_aa+CYTB_aa
+   2	AA	15	1282	529	309	681	681	ND2_aa+ATP6_aa+ND3_aa+ND5_aa
+   3	AA	15	62	56	19	21	21	ATP8_aa
+   4	AA	15	174	117	48	67	67	ND6_aa
+
+Column meanings:
+  Unique: Number of unique site patterns
+  Infor:  Number of parsimony-informative sites
+  Invar:  Number of invariant sites
+  Const:  Number of constant sites (can be subset of invariant sites)
+
+ModelFinder
+-----------
+
+Best-fit model according to BIC: MTVER+I+R2:ND1_aa+COX1_aa+COX2_aa+COX3_aa+ND4L_aa+ND4_aa+CYTB_aa,MTVER+G4:ND2_aa+ATP6_aa+ND3_aa+ND5_aa,MTVER+G4:ATP8_aa,MTVER+F+G4:ND6_aa
+
+List of best-fit models per partition:
+
+  ID  Model                  LogL         AIC      w-AIC        AICc     w-AICc         BIC      w-BIC
+   1  MTVER+I+R2       -11976.257   23960.514 + 6.9e-310   23960.532 + 2.72e-314   23983.412 + 6.95e-310
+   2  MTVER+G4          -9537.753   19079.506 + 6.9e-310   19079.515 + 2.72e-314   19089.818 + 6.95e-310
+   3  MTVER+G4           -693.338    1390.677 + 6.9e-310    1390.880 + 2.72e-314    1394.931 + 6.95e-310
+   4  MTVER+F+G4        -1462.031    2966.062 + 6.9e-310    2972.141 + 2.72e-314    3032.402 + 6.95e-310
+
+AIC, w-AIC   : Akaike information criterion scores and weights.
+AICc, w-AICc : Corrected AIC scores and weights.
+BIC, w-BIC   : Bayesian information criterion scores and weights.
+
+Plus signs denote the 95% confidence sets.
+Minus signs denote significant exclusion.
+
+SUBSTITUTION PROCESS
+--------------------
+
+Edge-linked-proportional partition model with separate substitution models and separate rates across sites
+
+  ID  Model           Speed  Parameters
+   1  MTVER+I+R2     0.6054  MTVER+I{0.467318}+R2{0.438765,0.988808,0.0939167,6.02817}
+   2  MTVER+G4       1.3584  MTVER+G4{0.567691}
+   3  MTVER+G4       4.4144  MTVER+G4{0.890645}
+   4  MTVER+F+G4     2.2746  MTVER+F+G4{0.779685}
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -23660.8761 (s.e. 313.8704)
+Unconstrained log-likelihood (without tree): -17247.3767
+Number of free parameters (#branches + #model parameters): 55
+Akaike information criterion (AIC) score: 47431.7521
+Corrected Akaike information criterion (AICc) score: 47433.4058
+Bayesian information criterion (BIC) score: 47774.8280
+
+Marginal log-likelihood of the tree: -23939.7326
+Marginal Akaike information criterion (mAIC) score: 47989.4651
+
+Total tree length (sum of branch lengths): 1.0173
+Sum of internal branch lengths: 0.2514 (24.7141% of tree length)
+
+NOTE: Tree is UNROOTED although outgroup taxon 'Boa_constrictor' is drawn at root
+Numbers in parentheses are SH-aLRT support (%) / ultrafast bootstrap support (%)
+
+                    +--B_atrox_SRR31297167
+                 +--| (84.8/81)
+                 |  +--B_atrox_Ba_PM
+              +--| (97.4/93)
+              |  |  +--B_atrox_Ba_24h
+              |  +--| (99.9/100)
+              |     +--B_atrox_SRR26825355
+           +--| (100/100)
+           |  |  +--B_atrox_SRR13153638
+           |  +--| (100/100)
+           |     +--B_atrox_SRR1953003
+        +--| (99/100)
+        |  |     +--Bothrops_jararaca
+        |  |  +--| (100/100)
+        |  |  |  +--Bothrops_insularis
+        |  +--| (99.9/100)
+        |     |     +--Bothrops_diporus
+        |     +-----| (100/100)
+        |           +--Bothrops_pubescens
+   +----| (100/100)
+   |    +-------Bothrops_pictus
++--| (29.3/52)
+|  |     +-----Crotalus_adamanteus
+|  +-----| (100/100)
+|        +-------Crotalus_horridus
+|
++---------Lachesis_muta
+|
++-----------------------------------------------------------Boa_constrictor
+
+Tree in newick format:
+
+(((((((B_atrox_SRR31297167:0.0060003845,B_atrox_Ba_PM:0.0138400686)84.8/81:0.0015209760,(B_atrox_Ba_24h:0.0078909027,B_atrox_SRR26825355:0.0045944493)99.9/100:0.0056247732)97.4/93:0.0041600546,(B_atrox_SRR13153638:0.0002694150,B_atrox_SRR1953003:0.0011061816)100/100:0.0125701383)100/100:0.0300540494,((Bothrops_jararaca:0.0048388778,Bothrops_insularis:0.0045639434)100/100:0.0203841004,(Bothrops_diporus:0.0045397208,Bothrops_pubescens:0.0046383892)100/100:0.0458809602)99.9/100:0.0119557035)99/100:0.0123335154,Bothrops_pictus:0.0658859251)100/100:0.0423104826,(Crotalus_adamanteus:0.0469203302,Crotalus_horridus:0.0615644915)100/100:0.0510093411)29.3/52:0.0136167432,Lachesis_muta:0.0831684473,Boa_constrictor:0.4560741472);
+
+CONSENSUS TREE
+--------------
+
+Consensus tree is constructed from 1000 bootstrap trees
+Log-likelihood of consensus tree: -23660.876064
+Robinson-Foulds distance between ML tree and consensus tree: 0
+
+Branches with support >0.000000% are kept (extended consensus)
+Branch lengths are optimized by maximum likelihood on original alignment
+Numbers in parentheses are bootstrap supports (%)
+
+                    +--B_atrox_SRR31297167
+                 +--| (81)
+                 |  +--B_atrox_Ba_PM
+              +--| (93)
+              |  |  +--B_atrox_Ba_24h
+              |  +--| (100)
+              |     +--B_atrox_SRR26825355
+           +--| (100)
+           |  |  +--B_atrox_SRR13153638
+           |  +--| (100)
+           |     +--B_atrox_SRR1953003
+        +--| (100)
+        |  |     +--Bothrops_jararaca
+        |  |  +--| (100)
+        |  |  |  +--Bothrops_insularis
+        |  +--| (100)
+        |     |     +--Bothrops_diporus
+        |     +-----| (100)
+        |           +--Bothrops_pubescens
+   +----| (100)
+   |    +-------Bothrops_pictus
++--| (52)
+|  |     +-----Crotalus_adamanteus
+|  +-----| (100)
+|        +-------Crotalus_horridus
+|
++---------Lachesis_muta
+|
++-----------------------------------------------------------Boa_constrictor
+
+
+Consensus tree in newick format: 
+
+(((((((B_atrox_SRR31297167:0.0059994166,B_atrox_Ba_PM:0.0138376468)81:0.0015204796,(B_atrox_Ba_24h:0.0078893910,B_atrox_SRR26825355:0.0045934874)100:0.0056231300)93:0.0041596437,(B_atrox_SRR13153638:0.0002692129,B_atrox_SRR1953003:0.0011051796)100:0.0125678336)100:0.0300495833,((Bothrops_jararaca:0.0048383496,Bothrops_insularis:0.0045634435)100:0.0203805764,(Bothrops_diporus:0.0045386505,Bothrops_pubescens:0.0046394065)100:0.0458767991)100:0.0119542836)100:0.0123353697,Bothrops_pictus:0.0658772737)100:0.0423094715,(Crotalus_adamanteus:0.0469201541,Crotalus_horridus:0.0615588724)100:0.0510063931)52:0.0136087490,Lachesis_muta:0.0831712088,Boa_constrictor:0.4560613243);
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t results/comparative_15mito/iqtree/15mito_aa_part.treefile -p results/comparative_15mito/iqtree/15mito_aa_part.best_model.nex
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s results/comparative_15mito/15mito_13PCGs_aa.fa --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s results/comparative_15mito/15mito_13PCGs_aa.fa --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Fri Dec 11 12:13:22 2026
+Total CPU time used: 109.710081 seconds (0h:1m:49s)
+Total wall-clock time used: 31.98556519 seconds (0h:0m:31s)
+
