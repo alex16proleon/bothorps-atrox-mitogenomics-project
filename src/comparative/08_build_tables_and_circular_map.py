@@ -347,6 +347,10 @@ def plot_circular_map(seq: str, feats: list[dict]) -> None:
         if f["type"] == "tRNA":
             m = re.search(r"tRNA-([A-Za-z]{3})", lbl)
             return f"trn{m.group(1)}" if m else lbl.replace("tRNA-", "trn")
+        if lbl == "CR1":
+            return "CR1 (O_H1)"
+        if lbl == "CR2":
+            return "CR2 (O_H2)"
         return lbl.replace(" rRNA", "")
 
     def color_for(f: dict) -> str:
@@ -453,6 +457,25 @@ def plot_circular_map(seq: str, feats: list[dict]) -> None:
             ha=ha, va="center", fontsize=fs, fontweight=fw, color=color_for(f)
         )
 
+    # 4b. Marcar origen verificado de la hebra ligera (O_L) en el espaciador trnAsn..trnCys
+    ol_ang = math.radians(bp_to_deg(6174.5))
+    ax.plot(
+        [0.805 * math.cos(ol_ang), 0.725 * math.cos(ol_ang)],
+        [0.805 * math.sin(ol_ang), 0.725 * math.sin(ol_ang)],
+        color="#B71C1C", lw=1.2, zorder=6
+    )
+    ax.scatter(
+        [0.81 * math.cos(ol_ang)], [0.81 * math.sin(ol_ang)],
+        s=22, color="#B71C1C", edgecolors="white", linewidths=0.5, zorder=7
+    )
+    ax.text(
+        0.695 * math.cos(ol_ang), 0.695 * math.sin(ol_ang),
+        r"$O_L$", ha="center", va="center", fontsize=8.2,
+        fontweight="bold", color="#B71C1C",
+        bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="#B71C1C", lw=0.6, alpha=0.92),
+        zorder=8
+    )
+
     # 5. Incrustar la ilustracion central de Bothrops atrox (conservando proporcion)
     if SNAKE_CUTOUT.is_file():
         img = Image.open(SNAKE_CUTOUT).convert("RGBA")
@@ -480,7 +503,7 @@ def plot_circular_map(seq: str, feats: list[dict]) -> None:
         Patch(facecolor="#8E24AA", label="Complex V (ATP6, ATP8)"),
         Patch(facecolor="#6A1B9A", label="rRNAs (12S, 16S)"),
         Patch(facecolor="#455A64", label="tRNAs (22)"),
-        Patch(facecolor="#B71C1C", label="Control regions (CR1, CR2)"),
+        Patch(facecolor="#B71C1C", label="Control regions (CR1/CR2, putative O_H1/O_H2) & O_L"),
     ]
     ax.legend(
         handles=legend_handles, loc="lower center", bbox_to_anchor=(0.5, -0.05),
